@@ -1,0 +1,325 @@
+import { Project, SkillItem, ExperienceItem, SiteSettings } from '../types';
+
+export const initialSiteSettings: SiteSettings = {
+  name: 'GOWTHAM PANDIYAN KANNAN',
+  professional_title: 'TAX & GST ANALYST | DATA ANALYST',
+  bio: 'Tax and GST professional with 5 years of experience, based in Chennai, combining GST compliance, GSTR-2B reconciliation, GSTR-1 and GSTR-3B filing, Advanced Excel and Power BI reporting.',
+  secondary_bio: 'Experienced in handling tax data, reviewing reconciliations, preparing management reports, identifying discrepancies and converting large volumes of financial and tax records into clear, actionable insights.',
+  email: 'gowthampandiyan7@gmail.com',
+  phone: '+91 (Contact via Email / LinkedIn)',
+  location: 'Chennai, Tamil Nadu, India',
+  linkedin: 'https://www.linkedin.com/in/gowtham-pandiyan-kannan-a7474b304?utm_source=share_via&utm_content=profile&utm_medium=member_android',
+  github: 'https://github.com/gowthampandiyank',
+  resume_url: '',
+  status_badge: 'Tax & GST Operations | Reporting | Open to Analyst Roles',
+};
+
+export const initialSkills: SkillItem[] = [
+  // Tax, GST & Reporting
+  { id: 'skill-1', name: 'GST Return Filing', category: 'Tax & GST', proficiency_level: 'Core Expertise', display_order: 1 },
+  { id: 'skill-2', name: 'GSTR-2B Reconciliation', category: 'Tax & GST', proficiency_level: 'Core Expertise', display_order: 2 },
+  { id: 'skill-3', name: 'GSTR-1 Filing', category: 'Tax & GST', proficiency_level: 'Core Expertise', display_order: 3 },
+  { id: 'skill-4', name: 'GSTR-3B Filing', category: 'Tax & GST', proficiency_level: 'Core Expertise', display_order: 4 },
+  { id: 'skill-5', name: 'Tax Data Review & Exception Reporting', category: 'Tax & GST', proficiency_level: 'Core Expertise', display_order: 5 },
+
+  // Data Analytics & BI
+  { id: 'skill-6', name: 'Advanced Excel', category: 'Data Analytics & BI', proficiency_level: 'Core Expertise', display_order: 6 },
+  { id: 'skill-7', name: 'Excel Pivot Tables & Data Validation', category: 'Data Analytics & BI', proficiency_level: 'Core Expertise', display_order: 7 },
+  { id: 'skill-8', name: 'Power BI Reporting', category: 'Data Analytics & BI', proficiency_level: 'Core Expertise', display_order: 8 },
+  { id: 'skill-9', name: 'Data Cleaning & Reconciliation', category: 'Data Analytics & BI', proficiency_level: 'Core Expertise', display_order: 9 },
+  { id: 'skill-10', name: 'Management Reports & KPI Tracking', category: 'Data Analytics & BI', proficiency_level: 'Core Expertise', display_order: 10 },
+
+  // Developing Skills
+  { id: 'skill-11', name: 'SQL for Data Analysis', category: 'Developing Analytics Skills', proficiency_level: 'Learning & Developing', display_order: 11 },
+  { id: 'skill-12', name: 'Power BI DAX', category: 'Developing Analytics Skills', proficiency_level: 'Learning & Developing', display_order: 12 },
+  { id: 'skill-13', name: 'Python for Data Analysis', category: 'Developing Analytics Skills', proficiency_level: 'Learning & Developing', display_order: 13 },
+];
+
+export const initialProjects: Project[] = [
+  {
+    id: 'proj-hr-data',
+    title: 'HR Workforce Retention & Attrition Intelligence Platform',
+    description: 'End-to-end human resources analytics platform transforming 25,000+ raw employee records into actionable executive intelligence with automated SQL aggregation models and interactive Power BI drill-throughs.',
+    long_description: 'Designed and engineered an enterprise-grade workforce intelligence platform. Raw transactional employee logs are cleaned and validated via structured Power Query pipelines, aggregated through complex SQL CTE queries, and modeled in Power BI using custom DAX measures for voluntary attrition likelihood, departmental retention scoring, and tenure distributions.',
+    category: 'Data Analytics',
+    technologies: ['SQL', 'Power BI', 'Advanced Excel', 'Data Modeling', 'DAX', 'PostgreSQL'],
+    image_url: '/src/assets/images/hr_analytics_dashboard_1790452353542.jpg',
+    images: [
+      '/src/assets/images/hr_analytics_dashboard_1790452353542.jpg',
+      '/src/assets/images/project_systems_automation_1790451059381.jpg',
+    ],
+    github_url: 'https://github.com/gowthampandiyank',
+    documents: [
+      { title: 'HR Analytics Executive Summary.pdf', url: '#doc-hr-summary', file_type: 'pdf', size: '2.4 MB' },
+      { title: 'Data Dictionary & KPI Calculations.xlsx', url: '#doc-hr-kpi', file_type: 'sheet', size: '1.1 MB' },
+      { title: 'SQL Data Pipeline Architecture.pdf', url: '#doc-hr-sql', file_type: 'pdf', size: '850 KB' },
+    ],
+    files: [
+      { id: 'file-hr-1', name: 'hr_attrition_dataset_clean.csv', size: '3.8 MB', type: 'CSV Data', url: '#file-hr-data', description: 'Normalized HR dataset with anonymized tenure records' },
+      { id: 'file-hr-2', name: 'schema_migration_hr_metrics.sql', size: '24 KB', type: 'SQL Script', url: '#file-hr-sql', description: 'PostgreSQL analytical views and window function queries' },
+      { id: 'file-hr-3', name: 'powerbi_dax_measures.txt', size: '12 KB', type: 'DAX Code', url: '#file-hr-dax', description: 'DAX measure formulas for cohort retention analysis' },
+    ],
+    links: [
+      { label: 'Interactive Power BI Showcase', url: 'https://gowthampandiyank.github.io/portfolio/', type: 'demo' },
+      { label: 'SQL Query Repository', url: 'https://github.com/gowthampandiyank', type: 'github' },
+      { label: 'Data Dictionary Wiki', url: 'https://github.com/gowthampandiyank', type: 'docs' },
+    ],
+    metrics: [
+      { label: 'Data Points Processed', value: '25,000+' },
+      { label: 'Query Performance Boost', value: '4.2x' },
+      { label: 'DAX Measures Authored', value: '38' },
+      { label: 'Retention Model Accuracy', value: '94.8%' },
+    ],
+    key_features: [
+      'Automated cohort analysis by department, tenure tier, and compensation band',
+      'Dynamic scenario what-if modeling for retention and compensation adjustments',
+      'Drill-through detail pages for departmental management reviews',
+      'Continuous automated daily refresh with verified data integrity checks',
+    ],
+    architecture: 'PostgreSQL analytical views feeding optimized Star-Schema data model with Power BI service gateway and scheduled DAX aggregations.',
+    is_featured: true,
+    display_order: 1,
+    created_at: '2026-02-20',
+  },
+  {
+    id: 'proj-sales-data',
+    title: 'Commercial Revenue & Multi-Channel Sales Performance Suite',
+    description: 'Comprehensive business intelligence platform analyzing multi-year sales transactions, revenue streams, customer acquisition trends, and departmental profit margins using SQL and interactive Power BI.',
+    long_description: 'An executive intelligence suite that ingests multi-channel transaction feeds. Transforms noisy sales databases into structured fact and dimension tables, automating revenue realization schedules and providing drill-down visibility into regional sales velocity, SKU profitability, and return rates.',
+    category: 'Business Intelligence',
+    technologies: ['SQL', 'Power BI', 'Advanced Excel', 'Financial KPIs', 'Data Modeling', 'DAX'],
+    image_url: '/src/assets/images/project_systems_automation_1790451059381.jpg',
+    images: [
+      '/src/assets/images/project_systems_automation_1790451059381.jpg',
+      '/src/assets/images/hr_analytics_dashboard_1790452353542.jpg',
+    ],
+    github_url: 'https://github.com/gowthampandiyank',
+    documents: [
+      { title: 'Commercial Financial Modeling Report.pdf', url: '#doc-sales-report', file_type: 'pdf', size: '3.1 MB' },
+      { title: 'SQL Revenue Aggregation Queries.sql', url: '#doc-sales-sql', file_type: 'code', size: '65 KB' },
+    ],
+    files: [
+      { id: 'file-sales-1', name: 'sales_transactions_quarterly.csv', size: '5.2 MB', type: 'CSV Data', url: '#file-sales-data', description: 'Multi-quarter normalized revenue dataset' },
+      { id: 'file-sales-2', name: 'data_cube_definitions.json', size: '44 KB', type: 'JSON Schema', url: '#file-sales-cube', description: 'Dimension hierarchy definitions for drill-through' },
+    ],
+    links: [
+      { label: 'Interactive Dashboard Demo', url: 'https://gowthampandiyank.github.io/portfolio/', type: 'demo' },
+      { label: 'SQL Aggregations Repository', url: 'https://github.com/gowthampandiyank', type: 'github' },
+    ],
+    metrics: [
+      { label: 'Total Transaction Volume', value: '$14.2M+' },
+      { label: 'Report Load Speed', value: '1.4s' },
+      { label: 'Profit Margin Precision', value: '99.9%' },
+      { label: 'Active Retail Nodes', value: '1,280' },
+    ],
+    key_features: [
+      'Multi-currency normalization with dynamic exchange rate lookups',
+      'Customer lifetime value (CLV) calculation and RFM segmentation',
+      'Executive KPI alert thresholds for low-margin SKU alerts and stockouts',
+      'Automated variance analysis comparing monthly actuals versus annual targets',
+    ],
+    architecture: 'Star schema with snowflake extensions in PostgreSQL, connected via DirectQuery to Power BI service.',
+    is_featured: true,
+    display_order: 2,
+    created_at: '2026-01-15',
+  },
+  {
+    id: 'proj-supply-chain',
+    title: 'Global Supply Chain & Inventory Optimization Platform',
+    description: 'Predictive inventory analytics engine utilizing Python and SQL to forecast SKU stockout risks, track warehouse cycle times, and optimize replenishment schedules across 14 distribution centers.',
+    long_description: 'Engineered an end-to-end supply chain telemetry pipeline that integrates ERP inventory logs and logistics shipping data. Implemented Python Pandas time-series forecasting, economic order quantity (EOQ) calculations, and Power BI interactive heatmaps showing regional transit bottlenecks.',
+    category: 'Data Analytics',
+    technologies: ['Python', 'Pandas', 'PostgreSQL', 'Power BI', 'Inventory KPIs', 'Time-Series Analysis'],
+    image_url: '/src/assets/images/project_network_infrastructure_1790451034494.jpg',
+    images: [
+      '/src/assets/images/project_network_infrastructure_1790451034494.jpg',
+      '/src/assets/images/project_hardware_diagnostic_1790451047536.jpg',
+    ],
+    github_url: 'https://github.com/gowthampandiyank',
+    documents: [
+      { title: 'Supply Chain Optimization Technical Whitepaper.pdf', url: '#doc-sc-spec', file_type: 'pdf', size: '2.8 MB' },
+      { title: 'Inventory Safety Stock Calculations.xlsx', url: '#doc-sc-calc', file_type: 'sheet', size: '1.4 MB' },
+    ],
+    files: [
+      { id: 'file-sc-1', name: 'warehouse_logistics_telemetry.csv', size: '6.4 MB', type: 'CSV Data', url: '#file-sc-data', description: 'Normalized transit timestamp and SKU inventory records' },
+      { id: 'file-sc-2', name: 'safety_stock_model.py', size: '18 KB', type: 'Python Code', url: '#file-sc-py', description: 'Python script for rolling reorder point optimization' },
+    ],
+    links: [
+      { label: 'Interactive Dashboard Showcase', url: 'https://gowthampandiyank.github.io/portfolio/', type: 'demo' },
+      { label: 'Python Analytics Repository', url: 'https://github.com/gowthampandiyank', type: 'github' },
+    ],
+    metrics: [
+      { label: 'Stockout Reduction', value: '31.4%' },
+      { label: 'Carrying Cost Savings', value: '$340K' },
+      { label: 'Forecast Accuracy', value: '92.6%' },
+      { label: 'SKUs Monitored', value: '8,400+' },
+    ],
+    key_features: [
+      'Dynamic Safety Stock and Reorder Point (ROP) calculation engine',
+      'Supplier lead-time variance analysis and vendor reliability scorecards',
+      'Interactive geospatial distribution flow maps with lead-time tracking',
+      'Automated daily alert dispatch for critical-stock inventory thresholds',
+    ],
+    architecture: 'Python automated ETL job pulling from ERP endpoints into PostgreSQL, pre-computing rolling safety stock formulas and publishing to Power BI Service.',
+    is_featured: true,
+    display_order: 3,
+    created_at: '2026-03-01',
+  },
+  {
+    id: 'proj-customer-segmentation',
+    title: 'E-Commerce Customer Lifetime Value & RFM Segmentation Pipeline',
+    description: 'Algorithmic customer behavioral segmentation model analyzing 180,000+ purchase transactions to identify high-value cohorts, churn risks, and repeat purchase frequencies.',
+    long_description: 'Constructed an advanced customer intelligence pipeline utilizing Recency, Frequency, and Monetary (RFM) statistical clustering. Categorized customer bases into actionable personas (Champions, Loyalists, At-Risk, Churned) to inform executive marketing spend and automated retention campaigns.',
+    category: 'Data Analytics',
+    technologies: ['Python', 'SQL', 'Pandas', 'Power BI', 'Statistical Clustering', 'Cohort Analysis'],
+    image_url: '/src/assets/images/project_hardware_diagnostic_1790451047536.jpg',
+    images: [
+      '/src/assets/images/project_hardware_diagnostic_1790451047536.jpg',
+      '/src/assets/images/weather_app_showcase_1790452338466.jpg',
+    ],
+    github_url: 'https://github.com/gowthampandiyank',
+    documents: [
+      { title: 'RFM Customer Segmentation Methodology.pdf', url: '#doc-rfm-method', file_type: 'pdf', size: '1.9 MB' },
+      { title: 'Cohort Retention Matrix Analysis.xlsx', url: '#doc-rfm-matrix', file_type: 'sheet', size: '940 KB' },
+    ],
+    files: [
+      { id: 'file-rfm-1', name: 'customer_rfm_scores.csv', size: '4.1 MB', type: 'CSV Data', url: '#file-rfm-data', description: 'Customer transaction summary with percentile RFM scores' },
+      { id: 'file-rfm-2', name: 'rfm_clustering_pipeline.py', size: '22 KB', type: 'Python Code', url: '#file-rfm-py', description: 'Python Pandas script computing quintile RFM ranks' },
+    ],
+    links: [
+      { label: 'Interactive Segment Explorer', url: 'https://gowthampandiyank.github.io/portfolio/', type: 'demo' },
+      { label: 'Source Code Repository', url: 'https://github.com/gowthampandiyank', type: 'github' },
+    ],
+    metrics: [
+      { label: 'Profiles Segmented', value: '180,000+' },
+      { label: 'Retention Lift', value: '+18.2%' },
+      { label: 'Marketing ROI Impact', value: '3.8x' },
+      { label: 'Cohort Retention Rate', value: '78.4%' },
+    ],
+    key_features: [
+      'Automated quintile RFM scoring algorithm recalculating on monthly cadence',
+      'Cohort retention heatmap matrix showing drop-off after 30, 60, and 90 days',
+      'Predictive Customer Lifetime Value (CLV) regression formula',
+      'Interactive Power BI persona drill-through with customer export functionality',
+    ],
+    architecture: 'PostgreSQL transactional database fed into Python ETL job for RFM quintile generation, visualized through a Power BI executive customer portal.',
+    is_featured: false,
+    display_order: 4,
+    created_at: '2025-12-18',
+  },
+  {
+    id: 'proj-healthcare-analytics',
+    title: 'Clinical Patient Readmission & Hospital Resource Utilization Analyzer',
+    description: 'Healthcare business intelligence model analyzing 45,000+ patient admission records to identify 30-day readmission risk factors, bed occupancy trends, and procedural cost drivers.',
+    long_description: 'Engineered a compliance-focused healthcare analytics model synthesizing electronic health records (EHR). Evaluates diagnostic codes, length of stay (LOS), admission acuity, and demographic risk factors to provide clinical directors with predictive risk scoring.',
+    category: 'Business Intelligence',
+    technologies: ['SQL', 'Power BI', 'Advanced DAX', 'Healthcare KPIs', 'Data Governance'],
+    image_url: '/src/assets/images/weather_app_showcase_1790452338466.jpg',
+    images: [
+      '/src/assets/images/weather_app_showcase_1790452338466.jpg',
+    ],
+    github_url: 'https://github.com/gowthampandiyank',
+    documents: [
+      { title: 'Clinical Readmission Governance & Analysis.pdf', url: '#doc-hc-spec', file_type: 'pdf', size: '3.4 MB' },
+    ],
+    files: [
+      { id: 'file-hc-1', name: 'clinical_readmission_views.sql', size: '32 KB', type: 'SQL Views', url: '#file-hc-sql', description: 'SQL window functions calculating rolling 30-day return windows' },
+    ],
+    links: [
+      { label: 'Interactive Dashboard Demo', url: 'https://gowthampandiyank.github.io/portfolio/', type: 'demo' },
+      { label: 'SQL Pipeline Repository', url: 'https://github.com/gowthampandiyank', type: 'github' },
+    ],
+    metrics: [
+      { label: 'Records Modeled', value: '45,000+' },
+      { label: '30-Day Readmission Drop', value: '-14.6%' },
+      { label: 'Bed Utilization Precision', value: '96.2%' },
+      { label: 'Cost Savings Modeled', value: '$820K' },
+    ],
+    key_features: [
+      'SQL self-joins and LEAD/LAG window functions detecting readmissions under 30 days',
+      'Bed turnover interval analysis and average length of stay (ALOS) tracking',
+      'Dynamic risk stratification scorecards for high-risk chronic patient groups',
+      'Strict HIPAA-aligned data de-identification and anonymization protocols',
+    ],
+    architecture: 'HIPAA-compliant SQL data lakehouse feeding Star-schema dimensional tables with role-based row-level security in Power BI.',
+    is_featured: false,
+    display_order: 5,
+    created_at: '2025-11-04',
+  },
+  {
+    id: 'proj-financial-risk',
+    title: 'Corporate Financial Risk & Budget Variance Intelligence Suite',
+    description: 'Executive financial modeling platform tracking departmental expenditure variances, cash burn velocity, and EBITDA sensitivity across multiple fiscal quarters.',
+    long_description: 'An advanced financial intelligence system built for CFO leadership. Ingests general ledger exports, models dynamic budget vs. actual variance thresholds, and performs Monte Carlo simulation scenario forecasting for quarterly working capital needs.',
+    category: 'Financial Modeling',
+    technologies: ['Advanced Excel', 'Power BI', 'DAX Modeling', 'Financial Statements', 'Variance Analysis'],
+    image_url: '/src/assets/images/project_systems_automation_1790451059381.jpg',
+    images: [
+      '/src/assets/images/project_systems_automation_1790451059381.jpg',
+    ],
+    github_url: 'https://github.com/gowthampandiyank',
+    documents: [
+      { title: 'Executive Financial Intelligence Brief.pdf', url: '#doc-fin-brief', file_type: 'pdf', size: '2.2 MB' },
+    ],
+    files: [
+      { id: 'file-fin-1', name: 'general_ledger_variance_model.xlsx', size: '2.6 MB', type: 'Financial Model', url: '#file-fin-model', description: 'Advanced Excel workbook with dynamic scenario pivots and M-queries' },
+    ],
+    links: [
+      { label: 'Interactive Financial Model', url: 'https://gowthampandiyank.github.io/portfolio/', type: 'demo' },
+      { label: 'Documentation Repository', url: 'https://github.com/gowthampandiyank', type: 'github' },
+    ],
+    metrics: [
+      { label: 'Variance Detection Speed', value: 'Instant' },
+      { label: 'Forecasting Accuracy', value: '97.1%' },
+      { label: 'Budget Reconciled', value: '$28.5M' },
+      { label: 'Reporting Cycle Time', value: '-65%' },
+    ],
+    key_features: [
+      'Automated M-Code transformations aggregating diverse general ledger accounts',
+      'Interactive waterfall charts visualizing EBITDA bridge drivers',
+      'Dynamic what-if sensitivity parameters for OPEX and CAPEX planning',
+      'Automated executive PDF board deck generation with clean typography',
+    ],
+    architecture: 'Power Query automated transformation layer feeding Power BI Tabular data model with custom financial DAX calculation groups.',
+    is_featured: false,
+    display_order: 6,
+    created_at: '2025-09-22',
+  },
+];
+
+export const initialExperience: ExperienceItem[] = [
+  {
+    id: 'exp-1',
+    company: 'Forte Management Services (Chennai)',
+    job_title: 'Tax & GST Analyst',
+    start_date: 'Recent / 5-year professional experience',
+    end_date: 'Present',
+    summary_headline: 'GST compliance, reconciliation and management reporting.',
+    background_image: '/src/assets/images/exp_bi_analyst_bg_1795281654732.jpg',
+    work_highlights: [
+      { area: 'GST Compliance', outcome: 'GSTR-1 and GSTR-3B filing support' },
+      { area: 'GSTR-2B Reconciliation', outcome: 'Purchase and ITC discrepancy review' },
+      { area: 'Reporting', outcome: 'Excel and Power BI management reports' },
+    ],
+    description: 'Handles tax and GST reporting activities, including GST return preparation and filing support, GSTR-2B reconciliation, GSTR-1 and GSTR-3B responsibilities, tax-data review, discrepancy tracking and management reporting using Advanced Excel and Power BI.',
+    skills: ['GST', 'GSTR-2B', 'GSTR-1', 'GSTR-3B', 'Advanced Excel', 'Power BI', 'Tax Reconciliation', 'Management Reporting'],
+    display_order: 1,
+  },
+  {
+    id: 'exp-2',
+    company: 'Client Technical & Digital Solutions',
+    job_title: 'Tax / Data Reporting Professional',
+    start_date: '2022',
+    end_date: '2024',
+    summary_headline: 'Structured tax, business data and reporting workflows.',
+    background_image: '/src/assets/images/exp_etl_pipeline_bg_1795281656584.jpg',
+    work_highlights: [
+      { area: 'Tax & Business Data', outcome: 'Structured review and reconciliations' },
+      { area: 'Excel Reporting', outcome: 'Automated spreadsheets and Power Query workflows' },
+      { area: 'Power BI', outcome: 'Visual performance and reporting dashboards' },
+    ],
+    description: 'Worked with large sets of business and tax-related data, prepared structured reports, reconciled records, and used Excel and reporting tools to improve data accuracy and management visibility.',
+    skills: ['Data Analysis', 'Advanced Excel', 'Power BI', 'Tax Reconciliation', 'Reporting', 'Data Quality'],
+    display_order: 2,
+  },
+];
