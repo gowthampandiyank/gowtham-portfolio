@@ -6,6 +6,7 @@ import { ScrollProgress } from './components/ScrollProgress';
 import { SmoothScrollProvider } from './components/SmoothScrollProvider';
 import { HomePage } from './pages/HomePage';
 import { usePortfolioStore } from './store/usePortfolioStore';
+import { CookieConsentBanner } from './components/CookieConsentBanner';
 
 const AboutPage = lazy(() => import('./pages/AboutPage').then((module) => ({ default: module.AboutPage })));
 const WorkPage = lazy(() => import('./pages/WorkPage').then((module) => ({ default: module.WorkPage })));
@@ -13,6 +14,7 @@ const ExperiencePage = lazy(() => import('./pages/ExperiencePage').then((module)
 const ContactPage = lazy(() => import('./pages/ContactPage').then((module) => ({ default: module.ContactPage })));
 const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage').then((module) => ({ default: module.PrivacyPolicyPage })));
 const TermsPage = lazy(() => import('./pages/TermsPage').then((module) => ({ default: module.TermsPage })));
+const { CookiePolicyPage, RefundPolicyPage } = await import('./pages/PolicyPages');
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then((module) => ({ default: module.NotFoundPage })));
 const AdminPortal = lazy(() => import('./components/AdminPortal').then((module) => ({ default: module.AdminPortal })));
 const PortfolioChatWidget = lazy(() => import('./components/PortfolioChatWidget').then((module) => ({ default: module.PortfolioChatWidget })));
@@ -78,11 +80,14 @@ export default function App() {
                 <Route path="/contact" element={<ContactPage />} />
                 <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
                 <Route path="/terms" element={<TermsPage />} />
+                <Route path="/cookie-policy" element={<CookiePolicyPage />} />
+                <Route path="/refund-policy" element={<RefundPolicyPage />} />
                 <Route path="*" element={<NotFoundPage />} />
               </Routes>
             </Suspense>
           </div>
           <Footer />
+          <CookieConsentBanner />
           <Suspense fallback={null}>
             <PortfolioChatWidget />
           </Suspense>
