@@ -67,9 +67,10 @@ export default function App() {
         </main>
       ) : (
         <div className="min-h-screen flex flex-col justify-between selection:bg-[#111111] selection:text-white dark:selection:bg-white dark:selection:text-[#111111] relative pb-16 md:pb-0">
+          <a href="#main-content" className="skip-link">Skip to main content</a>
           <ScrollProgress />
           <Navbar />
-          <div className="flex-1 relative z-10">
+          <div id="main-content" tabIndex={-1} className="flex-1 relative z-10">
             <Suspense fallback={null}>
               <Routes>
                 <Route path="/" element={<HomePage />} />
