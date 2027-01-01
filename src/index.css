@@ -431,3 +431,34 @@ h6 {
 
 /* Keep page colors still while the full-viewport ink splat travels. */
 html.ink-wipe-active *, html.ink-wipe-active *::before, html.ink-wipe-active *::after { transition: none !important; }
+
+
+/* Keyboard-first skip link and stronger light-theme accent contrast. */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 200;
+  padding: 0.75rem 1rem;
+  color: #ffffff;
+  background: #111111;
+  transform: translateY(-160%);
+  transition: transform 120ms ease-out;
+}
+.skip-link:focus {
+  transform: translateY(0);
+  outline: 3px solid #E54835;
+  outline-offset: 3px;
+}
+html:not(.dark) [class~="text-[#E54835]"] {
+  color: #B83224;
+}
+html:not(.dark) [class~="bg-[#E54835]"] {
+  background-color: #B83224;
+}
+html:not(.dark) [class~="hover:text-[#E54835]"]:hover {
+  color: #B83224;
+}
+html:not(.dark) [class~="hover:bg-[#E54835]"]:hover {
+  background-color: #B83224;
+}
