@@ -162,7 +162,47 @@ export const Navbar: React.FC = () => {
               type="button"
               role="switch"
               aria-checked={theme === 'dark'}
-              onClick={toggleTheme}
+              onClick={(event) => {
+                const button = event.currentTarget;
+                const rect = button.getBoundingClientRect();
+                const x = rect.left + rect.width / 2;
+                const y = rect.top + rect.height / 2;
+                const nextTheme = theme === 'light' ? 'dark' : 'light';
+                const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+                if (!document.startViewTransition || prefersReducedMotion) {
+                  toggleTheme();
+                  return;
+                }
+
+                const radius = Math.hypot(
+                  Math.max(x, window.innerWidth - x),
+                  Math.max(y, window.innerHeight - y),
+                );
+                const root = document.documentElement;
+                root.style.setProperty('--theme-wipe-x', `${x}px`);
+                root.style.setProperty('--theme-wipe-y', `${y}px`);
+                root.style.setProperty('--theme-wipe-radius', `${radius}px`);
+
+                let themeChanged = false;
+                try {
+                  const transition = document.startViewTransition(() => {
+                    // The store updates the DOM theme class synchronously in setTheme().
+                    themeChanged = true;
+                    toggleTheme();
+                  });
+                  void transition.finished.finally(() => {
+                    root.style.removeProperty('--theme-wipe-x');
+                    root.style.removeProperty('--theme-wipe-y');
+                    root.style.removeProperty('--theme-wipe-radius');
+                  });
+                } catch {
+                  if (!themeChanged) toggleTheme();
+                  root.style.removeProperty('--theme-wipe-x');
+                  root.style.removeProperty('--theme-wipe-y');
+                  root.style.removeProperty('--theme-wipe-radius');
+                }
+              }}
               className="relative inline-flex items-center justify-between w-[58px] h-[30px] px-2 rounded-none bg-[#E5E5E0] dark:bg-[#1E1E1C] border border-[#D9D9D5] dark:border-[#333330] cursor-pointer shrink-0 select-none transition-colors duration-300 focus:outline-none"
               title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
               aria-label="Toggle dark and light theme"
