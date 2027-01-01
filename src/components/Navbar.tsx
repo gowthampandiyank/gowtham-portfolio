@@ -167,7 +167,6 @@ export const Navbar: React.FC = () => {
                 const rect = button.getBoundingClientRect();
                 const x = rect.left + rect.width / 2;
                 const y = rect.top + rect.height / 2;
-                const nextTheme = theme === 'light' ? 'dark' : 'light';
                 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
                 if (!document.startViewTransition || prefersReducedMotion) {
@@ -191,11 +190,12 @@ export const Navbar: React.FC = () => {
                     themeChanged = true;
                     toggleTheme();
                   });
-                  void transition.finished.finally(() => {
+                  const clearWipeOrigin = () => {
                     root.style.removeProperty('--theme-wipe-x');
                     root.style.removeProperty('--theme-wipe-y');
                     root.style.removeProperty('--theme-wipe-radius');
-                  });
+                  };
+                  void transition.finished.then(clearWipeOrigin, clearWipeOrigin);
                 } catch {
                   if (!themeChanged) toggleTheme();
                   root.style.removeProperty('--theme-wipe-x');
