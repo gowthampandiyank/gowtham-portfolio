@@ -14,7 +14,7 @@ const ExperiencePage = lazy(() => import('./pages/ExperiencePage').then((module)
 const ContactPage = lazy(() => import('./pages/ContactPage').then((module) => ({ default: module.ContactPage })));
 const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage').then((module) => ({ default: module.PrivacyPolicyPage })));
 const TermsPage = lazy(() => import('./pages/TermsPage').then((module) => ({ default: module.TermsPage })));
-const { CookiePolicyPage, RefundPolicyPage } = await import('./pages/PolicyPages');
+import { CookiePolicyPage, RefundPolicyPage } from './pages/PolicyPages';
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then((module) => ({ default: module.NotFoundPage })));
 const AdminPortal = lazy(() => import('./components/AdminPortal').then((module) => ({ default: module.AdminPortal })));
 const PortfolioChatWidget = lazy(() => import('./components/PortfolioChatWidget').then((module) => ({ default: module.PortfolioChatWidget })));
