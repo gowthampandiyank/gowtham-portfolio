@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   Home,
@@ -24,6 +24,9 @@ export const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
   const [isExpanded, setIsExpanded] = useState(false);
+  const [isInkWiping, setIsInkWiping] = useState(false);
+  const inkCanvasRef = useRef<HTMLCanvasElement>(null);
+  const inkFrameRef = useRef<number | null>(null);
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -120,12 +123,55 @@ export const Navbar: React.FC = () => {
     return location.pathname === link.href;
   };
 
+  const handleThemeToggle = () => {
+    if (isInkWiping) return;
+    const canvas = inkCanvasRef.current;
+    const button = document.querySelector<HTMLButtonElement>('[data-ink-theme-toggle]');
+    const nextTheme = theme === 'dark' ? 'light' : 'dark';
+    if (!canvas || !button || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { toggleTheme(); return; }
+    const rect = button.getBoundingClientRect();
+    const x = rect.left + rect.width / 2, y = rect.top + rect.height / 2;
+    const width = window.innerWidth, height = window.innerHeight;
+    const radius = Math.hypot(Math.max(x, width - x), Math.max(y, height - y));
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
+    canvas.style.width = width + 'px'; canvas.style.height = height + 'px';
+    const ctx = canvas.getContext('2d');
+    if (!ctx) { toggleTheme(); return; }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const ink = nextTheme === 'dark' ? '#0b0c10' : '#ffffff';
+    const droplets = Array.from({ length: 12 }, (_, i) => ({ angle: Math.PI * 2 * i / 12 + (Math.random() - 0.5) * 0.42, speed: 0.76 + Math.random() * 0.5, size: 5 + Math.random() * 10, delay: Math.random() * 0.12 }));
+    setIsInkWiping(true); document.documentElement.classList.add('ink-wipe-active');
+    const started = performance.now(), duration = 900;
+    const draw = (now: number) => {
+      const progress = Math.min((now - started) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3), blobRadius = radius * eased;
+      ctx.clearRect(0, 0, width, height); ctx.fillStyle = ink; ctx.beginPath();
+      for (let i = 0; i <= 120; i++) {
+        const angle = i / 120 * Math.PI * 2;
+        const scallop = 1 + 0.045 * Math.sin(angle * 13 + 0.4) + 0.025 * Math.cos(angle * 21);
+        const r = blobRadius * scallop, px = x + Math.cos(angle) * r, py = y + Math.sin(angle) * r;
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.closePath(); ctx.fill();
+      droplets.forEach((drop) => {
+        const t = Math.max(0, Math.min(1, (progress - drop.delay) / (1 - drop.delay)));
+        const travel = radius * drop.speed * (1 - Math.pow(1 - t, 2));
+        ctx.beginPath(); ctx.arc(x + Math.cos(drop.angle) * travel, y + Math.sin(drop.angle) * travel, drop.size * (1 - t * 0.22), 0, Math.PI * 2); ctx.fill();
+      });
+      if (progress < 1) inkFrameRef.current = requestAnimationFrame(draw);
+      else { toggleTheme(); ctx.clearRect(0, 0, width, height); document.documentElement.classList.remove('ink-wipe-active'); setIsInkWiping(false); inkFrameRef.current = null; }
+    };
+    inkFrameRef.current = requestAnimationFrame(draw);
+  };
+  useEffect(() => () => { if (inkFrameRef.current !== null) cancelAnimationFrame(inkFrameRef.current); document.documentElement.classList.remove('ink-wipe-active'); }, []);
   const getNavColor = (_sId: string) => {
     return { text: 'text-[#E54835]', bg: 'bg-[#E54835]', hex: '#E54835' };
   };
 
   return (
     <div className={isAdminRoute ? 'dark' : undefined}>
+      <canvas ref={inkCanvasRef} aria-hidden="true" className="pointer-events-none fixed inset-0 z-[60]" />
       {/* ========================================================================= */}
       {/* 1. TOP HEADER BAR: Brand Logo on Left, Theme Toggle & Resume on Right */}
       {/* ========================================================================= */}
@@ -162,47 +208,8 @@ export const Navbar: React.FC = () => {
               type="button"
               role="switch"
               aria-checked={theme === 'dark'}
-              onClick={(event) => {
-                const button = event.currentTarget;
-                const rect = button.getBoundingClientRect();
-                const x = rect.left + rect.width / 2;
-                const y = rect.top + rect.height / 2;
-                const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-                if (!document.startViewTransition || prefersReducedMotion) {
-                  toggleTheme();
-                  return;
-                }
-
-                const radius = Math.hypot(
-                  Math.max(x, window.innerWidth - x),
-                  Math.max(y, window.innerHeight - y),
-                );
-                const root = document.documentElement;
-                root.style.setProperty('--theme-wipe-x', `${x}px`);
-                root.style.setProperty('--theme-wipe-y', `${y}px`);
-                root.style.setProperty('--theme-wipe-radius', `${radius}px`);
-
-                let themeChanged = false;
-                try {
-                  const transition = document.startViewTransition(() => {
-                    // The store updates the DOM theme class synchronously in setTheme().
-                    themeChanged = true;
-                    toggleTheme();
-                  });
-                  const clearWipeOrigin = () => {
-                    root.style.removeProperty('--theme-wipe-x');
-                    root.style.removeProperty('--theme-wipe-y');
-                    root.style.removeProperty('--theme-wipe-radius');
-                  };
-                  void transition.finished.then(clearWipeOrigin, clearWipeOrigin);
-                } catch {
-                  if (!themeChanged) toggleTheme();
-                  root.style.removeProperty('--theme-wipe-x');
-                  root.style.removeProperty('--theme-wipe-y');
-                  root.style.removeProperty('--theme-wipe-radius');
-                }
-              }}
+              data-ink-theme-toggle
+              onClick={handleThemeToggle}
               className="relative inline-flex items-center justify-between w-[58px] h-[30px] px-2 rounded-none bg-[#E5E5E0] dark:bg-[#1E1E1C] border border-[#D9D9D5] dark:border-[#333330] cursor-pointer shrink-0 select-none transition-colors duration-300 focus:outline-none"
               title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
               aria-label="Toggle dark and light theme"
