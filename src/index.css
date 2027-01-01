@@ -396,3 +396,34 @@ h6 {
     scroll-behavior: auto !important;
   }
 }
+
+
+/* Circular View Transition theme wipe, originating at the theme switch. */
+@supports (view-transition-name: root) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  ::view-transition-new(root) {
+    z-index: 1;
+    animation: theme-circular-wipe 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes theme-circular-wipe {
+  from {
+    clip-path: circle(0 at var(--theme-wipe-x) var(--theme-wipe-y));
+  }
+  to {
+    clip-path: circle(var(--theme-wipe-radius) at var(--theme-wipe-x) var(--theme-wipe-y));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}
