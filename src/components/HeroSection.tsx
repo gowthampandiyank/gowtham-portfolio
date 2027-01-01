@@ -4,7 +4,7 @@ import { usePortfolioStore } from '../store/usePortfolioStore';
 import { resolvePortfolioImage } from '../utils/imageUtils';
 import styles from './HeroSection.module.css';
 
-const HERO_STACK = ['PYTHON', 'SQL', 'TABLEAU', 'POWER BI', 'EXCEL', 'PANDAS', 'DAX'];
+const HERO_STACK = ['SQL', 'POWER BI', 'EXCEL', 'DAX'];
 
 function formatSessionDuration(totalSeconds: number): string {
   const safe = Math.max(0, Math.floor(totalSeconds));
@@ -231,7 +231,7 @@ export const HeroSection: React.FC = () => {
                 </div>
               </div>
               <div className="hidden md:block font-mono text-[10px] tracking-[0.14em] text-[#121212]/45 dark:text-white/40 uppercase">
-                [// SERVER STATUS: 100% UP]
+                [// PORTFOLIO: PROJECT SHOWCASE]
               </div>
             </div>
 
