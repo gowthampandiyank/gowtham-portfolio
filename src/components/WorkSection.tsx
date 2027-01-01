@@ -84,6 +84,15 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
                   >
                     <motion.div
                       onClick={() => setSelectedProject(project)}
+                      role="button"
+                      tabIndex={0}
+                      aria-label={`Open project details for ${project.title}`}
+                      onKeyDown={(event) => {
+                        if (event.key === 'Enter' || event.key === ' ') {
+                          event.preventDefault();
+                          setSelectedProject(project);
+                        }
+                      }}
                       onMouseEnter={() => setCursor({ label: 'DETAILS', type: 'view' })}
                       onMouseLeave={resetCursor}
                       className={`relative overflow-hidden bg-[#EAEAE6] dark:bg-[#1A1A18] border border-[#E2E2DE] dark:border-[#262624] aspect-[16/9] rounded-none cursor-pointer shadow-sm ${colorConfig.borderHover} transition-colors`}
