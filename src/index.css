@@ -427,3 +427,7 @@ h6 {
     animation: none !important;
   }
 }
+
+
+/* Keep page colors still while the full-viewport ink splat travels. */
+html.ink-wipe-active *, html.ink-wipe-active *::before, html.ink-wipe-active *::after { transition: none !important; }
